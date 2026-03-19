@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PlusJakartaSans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Medical Blue #0066CC → oklch(0.487 0.177 250) */
+    /* Teal #0099CC → oklch(0.589 0.141 215) */
+    --background: 0.985 0.005 220;
+    --foreground: 0.15 0.02 240;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.02 240;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.02 240;
+    --primary: 0.487 0.177 250;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.589 0.141 215;
+    --secondary-foreground: 0.99 0 0;
+    --muted: 0.945 0.012 220;
+    --muted-foreground: 0.5 0.03 240;
+    --accent: 0.92 0.04 215;
+    --accent-foreground: 0.35 0.12 230;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --success: 0.65 0.15 150;
+    --success-foreground: 0.985 0 0;
+    --warning: 0.75 0.15 75;
+    --warning-foreground: 0.15 0 0;
+    --border: 0.88 0.02 220;
+    --input: 0.88 0.02 220;
+    --ring: 0.487 0.177 250;
+    --chart-1: 0.487 0.177 250;
+    --chart-2: 0.589 0.141 215;
+    --chart-3: 0.65 0.15 150;
+    --chart-4: 0.75 0.15 75;
+    --chart-5: 0.577 0.245 27;
+    --sidebar: 0.985 0.005 220;
+    --sidebar-foreground: 0.15 0.02 240;
+    --sidebar-primary: 0.487 0.177 250;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.92 0.04 215;
+    --sidebar-accent-foreground: 0.35 0.12 230;
+    --sidebar-border: 0.88 0.02 220;
+    --sidebar-ring: 0.487 0.177 250;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-gradient-medical {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary)),
+      oklch(var(--secondary))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-medical {
+    @apply bg-card rounded-xl border border-border shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+
+  .btn-primary-medical {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary)),
+      oklch(var(--secondary))
+    );
+    @apply text-primary-foreground rounded-full px-6 py-3 font-semibold transition-opacity hover:opacity-90;
+  }
+}
